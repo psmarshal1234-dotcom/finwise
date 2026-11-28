@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FinWise - Smart Finance</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ================= TOP MENU ================= -->
+  <nav class="navbar nav-hidden">
+    <a href="#" class="logo" id="logo-link">Fin<span>Wise</span></a>
+    <button class="menu-btn" id="menu-btn">☰ Menu</button>
+    <div class="nav-links" id="nav-links">
+      <a href="#" id="nav-home"> Home</a>
+      <a href="#" data-topic="market"> Market Tracking</a>
+      <a href="#" data-topic="savings"> Savings Planner</a>
+      <a href="#" data-topic="risk"> Risk Awareness</a>
+      <a href="#" data-topic="ai"> AI Insights</a>
+    </div>
+  </nav>
+
+  <!-- ================= HOME PAGE ================= -->
+  <!-- Scrolling market ticker (demo numbers, not real prices) -->
+  <div class="ticker">
+    <div class="ticker-track">
+      <span>NIFTY 50 <b class="up">▲ 1.2%</b></span>
+      <span>SENSEX <b class="up">▲ 0.9%</b></span>
+      <span>GOLD <b class="down">▼ 0.3%</b></span>
+      <span>USD/INR <b class="up">▲ 0.1%</b></span>
+      <span>BANK NIFTY <b class="down">▼ 0.5%</b></span>
+      <span>SILVER <b class="up">▲ 0.7%</b></span>
+      <!-- Same items again so the scroll loops smoothly -->
+      <span>NIFTY 50 <b class="up">▲ 1.2%</b></span>
+      <span>SENSEX <b class="up">▲ 0.9%</b></span>
+      <span>GOLD <b class="down">▼ 0.3%</b></span>
+      <span>USD/INR <b class="up">▲ 0.1%</b></span>
+      <span>BANK NIFTY <b class="down">▼ 0.5%</b></span>
+      <span>SILVER <b class="up">▲ 0.7%</b></span>
+    </div>
+  </div>
+
+  <!-- Hero section -->
+  <header class="hero">
+    <div class="hero-text">
+      <h1>Grow your money with <span>smart decisions</span></h1>
+      <p>Learn investing, track the market and plan your savings in one simple place. Made for students and beginners.</p>
+      <div class="hero-buttons">
+        <a href="#features" class="btn" id="explore-btn">Explore ↓</a>
+      </div>
+    </div>
+
+    <!-- Simple SVG line chart (no library needed) -->
+    <div class="hero-card">
+      <h3>Portfolio Value (demo)</h3>
+      <div class="big">₹ 1,25,430 <small class="up">▲ 8.4%</small></div>
+      <svg viewBox="0 0 300 120" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#22c55e" stop-opacity="0.5"/>
+            <stop offset="100%" stop-color="#22c55e" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <polygon points="0,100 40,80 80,90 120,55 160,65 200,35 240,45 300,10 300,120 0,120" fill="url(#fill)"/>
+        <polyline points="0,100 40,80 80,90 120,55 160,65 200,35 240,45 300,10"
+                  fill="none" stroke="#22c55e" stroke-width="3"/>
+      </svg>
+    </div>
+  </header>
+
+  <!-- The 4 cards (hidden until Explore is clicked) -->
+  <section id="features">
+    <h2 class="section-title">Why choose FinWise?</h2>
+    <div class="cards">
+      <div class="card" data-topic="market"><div class="icon"></div><h3>Market Tracking</h3><p>Follow indices, stocks and trends in a clean view.</p><span class="more">Open tool →</span></div>
+      <div class="card" data-topic="savings"><div class="icon"></div><h3>Savings Planner</h3><p>Set goals and see how your money can grow over time.</p><span class="more">Open tool →</span></div>
+      <div class="card" data-topic="risk"><div class="icon"></div><h3>Risk Awareness</h3><p>Understand risk before you invest, with simple lessons.</p><span class="more">Open tool →</span></div>
+      <div class="card" data-topic="ai"><div class="icon"></div><h3>AI Insights</h3><p>Get easy explanations of finance terms and ideas.</p><span class="more">Open tool →</span></div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 FinWise · For learning only. This is not investment advice.
+  </footer>
+
+  <!-- ================= FULL SCREEN TOOLS ================= -->
+  <div class="app" id="app">
+    <div class="app-inner">
+      <button class="app-close" id="app-close">✕ Close</button>
+
+      <!-- ===== 1. MARKET TRACKING ===== -->
+      <div class="app-panel" id="app-market">
+        <h1> Market Tracking</h1>
+        <p class="lead">Watch stocks, see who is up or down, click a stock to view its chart, and add your own stocks. (Demo data, not live prices.)</p>
+
+        <div class="row" id="mk-summary"></div>
+
+        <div class="panel">
+          <h2>Watchlist</h2>
+          <div class="filters">
+            <button class="chip active" data-filter="all">All</button>
+            <button class="chip" data-filter="up">Gainers ▲</button>
+            <button class="chip" data-filter="down">Losers ▼</button>
+            <input type="text" id="mk-search" placeholder="Search stock..." style="max-width:220px;">
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Company</th><th>Symbol</th><th>Price</th><th>Change</th><th></th></tr>
+              </thead>
+              <tbody id="mk-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2 id="mk-chart-title">Click a stock to see its chart</h2>
+          <div id="mk-chart"></div>
+          <p class="lead" id="mk-chart-info" style="margin-top:10px;"></p>
+        </div>
+
+        <div class="panel">
+          <h2>Add Your Own Stock</h2>
+          <div class="row">
+            <div><label for="mk-name">Company name</label><input type="text" id="mk-name" placeholder="e.g. Wipro"></div>
+            <div><label for="mk-symbol">Symbol (optional)</label><input type="text" id="mk-symbol" placeholder="e.g. WIPRO"></div>
+            <div><label for="mk-price">Price (₹)</label><input type="number" id="mk-price" min="1" placeholder="e.g. 480"></div>
+            <div><label for="mk-change">Change today (%)</label><input type="number" id="mk-change" step="0.1" placeholder="e.g. 1.5"></div>
+          </div>
+          <button class="btn" style="margin-top:18px;" onclick="addStock()">Add Stock</button>
+          <div class="result" id="mk-note"></div>
+        </div>
+      </div>
+
+      <!-- ===== 2. SAVINGS PLANNER ===== -->
+      <div class="app-panel" id="app-savings">
+        <h1> Savings Planner</h1>
+        <p class="lead">Plan a goal, split your income, and track your own savings goals. Your goals are saved in this browser.</p>
+
+        <div class="panel">
+          <h2>1. Goal Planner</h2>
+          <div class="row">
+            <div><label for="sv-target">Goal amount (₹)</label><input type="number" id="sv-target" value="500000" min="1"></div>
+            <div><label for="sv-current">Already saved (₹)</label><input type="number" id="sv-current" value="50000" min="0"></div>
+            <div><label for="sv-years">Time to reach goal (years)</label><input type="number" id="sv-years" value="3" min="1"></div>
+            <div><label for="sv-rate">Expected yearly return (%)</label><input type="number" id="sv-rate" value="8" min="0" step="0.1"></div>
+          </div>
+          <button class="btn" style="margin-top:20px;" onclick="planGoal()">Plan My Goal</button>
+          <div class="result" id="sv-result"></div>
+          <div class="progress"><div id="sv-bar"></div></div>
+        </div>
+
+        <div class="panel">
+          <h2>2. 50 / 30 / 20 Budget Rule</h2>
+          <p class="lead">50% for needs, 30% for wants, 20% for savings.</p>
+          <label for="sv-income">Your monthly income (₹)</label>
+          <input type="number" id="sv-income" value="30000" min="1" style="max-width:260px;">
+          <button class="btn" style="margin-top:16px;" onclick="splitBudget()">Split My Income</button>
+          <div class="result" id="sv-budget"></div>
+        </div>
+
+        <div class="panel">
+          <h2>3. My Savings Goals</h2>
+          <div class="row">
+            <div><label for="sv-gname">Goal name</label><input type="text" id="sv-gname" placeholder="e.g. New laptop"></div>
+            <div><label for="sv-gtarget">Target (₹)</label><input type="number" id="sv-gtarget" min="1" placeholder="e.g. 60000"></div>
+            <div><label for="sv-gsaved">Saved so far (₹)</label><input type="number" id="sv-gsaved" min="0" value="0"></div>
+          </div>
+          <button class="btn" style="margin-top:18px;" onclick="addGoal()">Add Goal</button>
+          <div class="result" id="sv-gnote"></div>
+          <div id="sv-goals" style="margin-top:20px;"></div>
+        </div>
+
+        <p class="lead">For learning only. Returns are estimates and are not guaranteed.</p>
+      </div>
+
+      <!-- ===== 3. RISK AWARENESS ===== -->
+      <div class="app-panel" id="app-risk">
+        <h1> Risk Awareness</h1>
+        <p class="lead">Learn the common types of risk and find out your own risk style.</p>
+
+        <div class="row">
+          <div class="panel"><h2>Market Risk</h2><p class="lead">Prices go up and down because of news, the economy or fear.</p></div>
+          <div class="panel"><h2>Inflation Risk</h2><p class="lead">Prices rise, so your money can buy less than before.</p></div>
+          <div class="panel"><h2>Liquidity Risk</h2><p class="lead">You may not be able to sell an investment quickly when you need cash.</p></div>
+          <div class="panel"><h2>Credit Risk</h2><p class="lead">The company or borrower may not pay your money back.</p></div>
+        </div>
+
+        <div class="panel">
+          <h2>Find Your Risk Style (5 questions)</h2>
+
+          <div class="quiz-q">
+            <p>1. What is your age group?</p>
+            <label><input type="radio" name="q1" value="3"> Under 25</label>
+            <label><input type="radio" name="q1" value="2"> 25 to 45</label>
+            <label><input type="radio" name="q1" value="1"> Above 45</label>
+          </div>
+          <div class="quiz-q">
+            <p>2. How long can you keep the money invested?</p>
+            <label><input type="radio" name="q2" value="1"> Less than 1 year</label>
+            <label><input type="radio" name="q2" value="2"> 1 to 5 years</label>
+            <label><input type="radio" name="q2" value="3"> More than 5 years</label>
+          </div>
+          <div class="quiz-q">
+            <p>3. Your investment falls 20% in one month. What do you do?</p>
+            <label><input type="radio" name="q3" value="1"> Sell everything</label>
+            <label><input type="radio" name="q3" value="2"> Wait and watch</label>
+            <label><input type="radio" name="q3" value="3"> Invest more</label>
+          </div>
+          <div class="quiz-q">
+            <p>4. What is your main goal?</p>
+            <label><input type="radio" name="q4" value="1"> Protect my money</label>
+            <label><input type="radio" name="q4" value="2"> Balanced growth</label>
+            <label><input type="radio" name="q4" value="3"> Grow money fast</label>
+          </div>
+          <div class="quiz-q">
+            <p>5. How stable is your monthly income?</p>
+            <label><input type="radio" name="q5" value="1"> Not stable</label>
+            <label><input type="radio" name="q5" value="2"> Fairly stable</label>
+            <label><input type="radio" name="q5" value="3"> Very stable</label>
+          </div>
+
+          <button class="btn" onclick="checkRisk()">Show My Risk Style</button>
+          <div class="result" id="rk-result"></div>
+        </div>
+
+        <p class="lead">For learning only. This is not investment advice.</p>
+      </div>
+
+      <!-- ===== 4. AI INSIGHTS ===== -->
+      <div class="app-panel" id="app-ai">
+        <h1> AI Insights</h1>
+        <p class="lead">Ask about a finance word and get a simple explanation.</p>
+
+        <div class="panel">
+          <h2>Finance Helper</h2>
+          <div class="filters">
+            <button class="chip" onclick="askAI('What is SIP?')">What is SIP?</button>
+            <button class="chip" onclick="askAI('What is inflation?')">What is inflation?</button>
+            <button class="chip" onclick="askAI('What is diversification?')">What is diversification?</button>
+            <button class="chip" onclick="askAI('Explain compound interest')">Compound interest</button>
+            <button class="chip" onclick="askAI('What is a mutual fund?')">Mutual fund</button>
+          </div>
+
+          <div class="chat-box" id="ai-box"></div>
+
+          <form class="chat-form" id="ai-form">
+            <input type="text" id="ai-input" placeholder="Type a finance question..." autocomplete="off">
+            <button type="submit" class="btn">Ask</button>
+          </form>
+        </div>
+
+        <p class="lead">This helper uses a built-in list of answers (it is not a live AI). For learning only, not investment advice.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
